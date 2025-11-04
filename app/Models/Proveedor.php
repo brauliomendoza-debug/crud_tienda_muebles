@@ -1,0 +1,18 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Proveedor extends Model
+{
+    protected $table = 'proveedores';
+    
+    protected $fillable = ['nombre', 'ciudad'];
+
+    public function muebles(): HasMany
+    {
+        return $this->hasMany(Mueble::class);
+    }
+}
